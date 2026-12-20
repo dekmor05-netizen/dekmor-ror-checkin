@@ -173,7 +173,7 @@
   </div>
 
   <!-- Main Content Area -->
-  <style>.dm-links{display:flex;flex-wrap:wrap;justify-content:center;background:#19151c;padding:6px;gap:4px}.dm-links a{color:#fff3df;padding:10px;font:600 14px/24px Tahoma,sans-serif;text-decoration:none;border-radius:12px}.dm-links a:first-child{color:#ffc778}.dm-links a:hover,.dm-links a:focus-visible{background:#492634}</style><nav aria-label="ช่องทางเด็กมอรอเช็คอิน" class="dm-links"><a href="links.html">รวมทุกช่องทาง</a><a href="https://www.facebook.com/profile.php?id=61597308036023" rel="me noopener" target="_blank">Facebook</a><a href="https://www.instagram.com/dekmor_rorcheckin/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@dekmor_rorcheckin" rel="me noopener" target="_blank">TikTok</a></nav><nav aria-label="คู่มือตามพื้นที่" style="background:#211b22;text-align:center;padding:12px"><a style="display:inline-block;padding:8px;color:#f6bc68" href="index.html">เด็กมอรอเช็คอิน</a> <a style="display:inline-block;padding:8px;color:#f6bc68" href="kham-riang.html">ร้านนั่งชิล ขามเรียง</a> <a style="display:inline-block;padding:8px;color:#f6bc68" href="front-gate.html">ร้านเหล้า หน้าป้าย มมส</a> <a style="display:inline-block;padding:8px;color:#f6bc68" href="tha-khon-yang.html">ร้านเหล้า ท่าขอนยาง</a> <a style="display:inline-block;padding:8px;color:#f6bc68" href="soi-wunwai.html">ร้านเหล้า ซอยวุ่นวาย มมส</a> <a style="display:inline-block;padding:8px;color:#f6bc68" href="msu-new.html">ร้านเหล้า มมส ใหม่</a></nav><main id="app-content" class="flex-grow"><h1>เด็กมอรอเช็คอิน</h1><p>คู่มือร้านนั่งชิลรอบมหาวิทยาลัยมหาสารคาม เลือกดูตามย่านและติดตามรีวิวจากทีม DEKMOR ROR CHECKIN</p></main>
+  <style>.dm-links{display:flex;flex-wrap:wrap;justify-content:center;background:#19151c;padding:6px;gap:4px}.dm-links a{color:#fff3df;padding:10px;font:600 14px/24px Tahoma,sans-serif;text-decoration:none;border-radius:12px}.dm-links a:first-child{color:#ffc778}.dm-links a:hover,.dm-links a:focus-visible{background:#492634}</style><nav aria-label="ช่องทางเด็กมอรอเช็คอิน" class="dm-links"><a href="links.html">รวมทุกช่องทาง</a><a href="https://www.facebook.com/profile.php?id=61597308036023" rel="me noopener" target="_blank">Facebook</a><a href="https://www.instagram.com/dekmor_rorcheckin/" rel="me noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@dekmor_rorcheckin" rel="me noopener" target="_blank">TikTok</a></nav><nav aria-label="คู่มือตามพื้นที่" style="background:#211b22;text-align:center;padding:12px"><a style="display:inline-block;padding:8px;color:#f6bc68" href="index.html">เด็กมอรอเช็คอิน</a> <a style="display:inline-block;padding:8px;color:#f6bc68" href="kham-riang.html">ร้านนั่งชิล ขามเรียง</a> <a style="display:inline-block;padding:8px;color:#f6bc68" href="front-gate.html">ร้านเหล้า หน้าป้าย มมส</a> <a style="display:inline-block;padding:8px;color:#f6bc68" href="tha-khon-yang.html">ร้านเหล้า ท่าขอนยาง</a> <a style="display:inline-block;padding:8px;color:#f6bc68" href="soi-wunwai.html">ร้านเหล้า ซอยวุ่นวาย มมส</a> <a style="display:inline-block;padding:8px;color:#f6bc68" href="msu-new.html">ร้านเหล้า มมส ใหม่</a></nav><main id="app-content" class="flex-grow"><a href="jess-mahasarakham.html">JES'S Mahasarakham</a><h1>เด็กมอรอเช็คอิน</h1><p>คู่มือร้านนั่งชิลรอบมหาวิทยาลัยมหาสารคาม เลือกดูตามย่านและติดตามรีวิวจากทีม DEKMOR ROR CHECKIN</p></main>
 
   <!-- Official Social Media Hub (เชื่อมโยงเพจหลัก DEKMOR_RORCHECKIN) -->
   <section class="bg-gradient-to-r from-night-850 via-wine-burgundy/25 to-night-850 border-t border-night-700/80 py-10 px-4 sm:px-6 lg:px-8 mt-12">
@@ -478,7 +478,7 @@
       navigateTo('explore', { zone: zoneName, style: 'ทั้งหมด', price: 'ทั้งหมด', search: '' });
     }
 
-    function openShopDetail(shopId) {
+    function openShopDetail(shopId) { if(shopId==="jes-msk") return location.assign("jess-mahasarakham.html");
       navigateTo('detail', { shopId });
     }
 
@@ -720,9 +720,8 @@
 
           <!-- Card Footer Actions -->
           <div class="px-5 py-3.5 bg-night-850 border-t border-night-700/70 flex items-center justify-between gap-2">
-            <button onclick="openShopDetail('${shop.id}')" class="flex-grow py-2 px-3 rounded-xl bg-gradient-to-r from-amber-whiskey to-amber-glow hover:opacity-90 text-night-950 font-bold text-xs text-center transition-all">
-              อ่านรีวิวฉบับเต็ม <i class="fa-solid fa-arrow-right ml-1"></i>
-            </button>
+            <a href="${shop.id==="jes-msk"?"jess-mahasarakham.html":"#review/"+shop.slug}" onclick="event.preventDefault();openShopDetail('${shop.id}')" class="flex-grow py-2 px-3 rounded-xl bg-gradient-to-r from-amber-whiskey to-amber-glow hover:opacity-90 text-night-950 font-bold text-xs text-center transition-all">
+              ดูข้อมูลร้าน <i class="fa-solid fa-arrow-right ml-1"></i></a>
             ${shop.facebookUrl ? `
               <a href="${shop.facebookUrl}" target="_blank" rel="noopener noreferrer" title="ไปที่เพจ Facebook ของร้าน" class="p-2 rounded-xl bg-[#1877F2]/20 hover:bg-[#1877F2] text-[#1877F2] hover:text-white border border-[#1877F2]/40 transition-colors">
                 <i class="fa-brands fa-facebook-f w-4 text-center"></i>
@@ -770,7 +769,7 @@
     // 6. PAGE: หน้ารวมร้านและตัวกรอง (/explore)
     // =========================================================================
     function renderExplorePage() {
-      const zones = ['ทั้งหมด', 'ท่าขอนยาง', 'ขามเรียง', 'หน้าป้าย มมส', 'มมส เก่า / ในเมือง', 'ซอยวุ่นวาย'];
+      const zones = ['ทั้งหมด','มหาสารคาม', 'ท่าขอนยาง', 'ขามเรียง', 'หน้าป้าย มมส', 'มมส เก่า / ในเมือง', 'ซอยวุ่นวาย'];
       const styles = ['ทั้งหมด', 'ดนตรีสด', 'สายตื๊ด / EDM', 'นั่งชิล', 'บาร์ลับ'];
       const prices = ['ทั้งหมด', '฿', '฿฿', '฿฿฿'];
 
@@ -780,7 +779,7 @@
         const matchPrice = currentState.filterPrice === 'ทั้งหมด' || shop.priceLevel === currentState.filterPrice;
         const q = currentState.searchQuery.toLowerCase();
         const matchSearch = !q ||
-          shop.name.toLowerCase().includes(q) ||
+          shop.name.toLowerCase().includes(q) || (shop.id==='jes-msk' && ('jess mahasarakham'.includes(q.replaceAll('’', String.fromCharCode(39)).replaceAll(String.fromCharCode(39),'')) || 'เจส'.includes(q))) ||
           shop.zone.toLowerCase().includes(q) ||
           shop.style.toLowerCase().includes(q) ||
           (shop.summary && shop.summary.toLowerCase().includes(q)) ||
@@ -1829,13 +1828,14 @@ Sitemap: https://dekmor05-netizen.github.io/dekmor-ror-checkin/sitemap.xml`;
     // =========================================================================
     window.onload = function () {
       loadAppData();
+      appData.shops = [{"name":"JES'S Mahasarakham","id":"jes-msk","slug":"jess-mahasarakham","zone":"มหาสารคาม","style":"ดนตรีสด","openHours":"ทุกวัน 19:00 น. เป็นต้นไป","priceLevel":"","images":["jes-front.jpg","jes-stage.jpg","jes-inside.jpg"],"featured":true,"summary":"ร้านนั่งชิลใจกลางมหาสารคาม มีดนตรีสด คอนเสิร์ต และดีเจหมุนเวียน จองโต๊ะทาง Instagram @jes.s_msk","mapsUrl":"https://maps.app.goo.gl/WqZPwBM3TD48Yz3y8","ig":"https://www.instagram.com/jes.s_msk/"}, ...appData.shops.filter(s=>s.id!=="jes-msk" && s.slug!=="jess-mahasarakham")];
       updateStructuredData();
 
       const hash = window.location.hash.replace('#', '');
       if (hash.startsWith('review/')) {
         const slug = hash.split('/')[1];
         const found = appData.shops.find(s => s.slug === slug || s.id === slug);
-        if (found) {
+        if(found?.id==="jes-msk")return location.replace("jess-mahasarakham.html"); if (found) {
           navigateTo('detail', { shopId: found.id });
           return;
         }

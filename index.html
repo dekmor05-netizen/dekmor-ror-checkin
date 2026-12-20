@@ -769,13 +769,13 @@
     // 6. PAGE: หน้ารวมร้านและตัวกรอง (/explore)
     // =========================================================================
     function renderExplorePage() {
-      const zones = ['ทั้งหมด','มหาสารคาม', 'ท่าขอนยาง', 'ขามเรียง', 'หน้าป้าย มมส', 'มมส เก่า / ในเมือง', 'ซอยวุ่นวาย'];
+      const zones = ['ทั้งหมด', 'ท่าขอนยาง', 'ขามเรียง', 'หน้าป้าย มมส', 'มมส เก่า / ในเมือง', 'ซอยวุ่นวาย'];
       const styles = ['ทั้งหมด', 'ดนตรีสด', 'สายตื๊ด / EDM', 'นั่งชิล', 'บาร์ลับ'];
       const prices = ['ทั้งหมด', '฿', '฿฿', '฿฿฿'];
 
       const filtered = appData.shops.filter(shop => {
         const matchZone = currentState.filterZone === 'ทั้งหมด' || shop.zone === currentState.filterZone;
-        const matchStyle = currentState.filterStyle === 'ทั้งหมด' || shop.style === currentState.filterStyle;
+        const matchStyle = currentState.filterStyle === 'ทั้งหมด' || (shop.styles || [shop.style]).includes(currentState.filterStyle);
         const matchPrice = currentState.filterPrice === 'ทั้งหมด' || shop.priceLevel === currentState.filterPrice;
         const q = currentState.searchQuery.toLowerCase();
         const matchSearch = !q ||
@@ -1828,7 +1828,7 @@ Sitemap: https://dekmor05-netizen.github.io/dekmor-ror-checkin/sitemap.xml`;
     // =========================================================================
     window.onload = function () {
       loadAppData();
-      appData.shops = [{"name":"JES'S Mahasarakham","id":"jes-msk","slug":"jess-mahasarakham","zone":"มหาสารคาม","style":"ดนตรีสด","openHours":"ทุกวัน 19:00 น. เป็นต้นไป","priceLevel":"","images":["jes-front.jpg","jes-stage.jpg","jes-inside.jpg"],"featured":true,"summary":"ร้านนั่งชิลใจกลางมหาสารคาม มีดนตรีสด คอนเสิร์ต และดีเจหมุนเวียน จองโต๊ะทาง Instagram @jes.s_msk","mapsUrl":"https://maps.app.goo.gl/WqZPwBM3TD48Yz3y8","ig":"https://www.instagram.com/jes.s_msk/"}, ...appData.shops.filter(s=>s.id!=="jes-msk" && s.slug!=="jess-mahasarakham")];
+      appData.shops = [{"name":"JES'S Mahasarakham","id":"jes-msk","slug":"jess-mahasarakham","zone":"ท่าขอนยาง","style":"ดนตรีสด · สายตื๊ด / EDM","styles":["ดนตรีสด","สายตื๊ด / EDM"],"openHours":"ทุกวัน 19:00 น. จนถึงดึก","priceLevel":"฿฿","images":["jes-front.jpg","jes-stage.jpg","jes-inside.jpg"],"featured":true,"summary":"HipHop Club และ Cocktail Bar ย่าน มมส ท่าขอนยาง มีวงดนตรีสดสลับกับดีเจ ดูผังโต๊ะและราคาเริ่มต้นทั้ง 5 โซน","mapsUrl":"https://maps.app.goo.gl/WqZPwBM3TD48Yz3y8","ig":"https://www.instagram.com/jes.s_msk/"}, ...appData.shops.filter(s=>s.id!=="jes-msk" && s.slug!=="jess-mahasarakham")];
       updateStructuredData();
 
       const hash = window.location.hash.replace('#', '');

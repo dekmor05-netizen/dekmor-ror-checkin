@@ -106,10 +106,25 @@ function search(form) {
     for(const style of ['นั่งชิล','บาร์ลับ']) form.elements.kind.add(new Option(style,style))
     for(const tier of ['฿','฿฿','฿฿฿']) form.elements.cost.add(new Option('ในเครื่อง '+tier,tier))
   }
+  const hero=document.getElementById('hero-search')
+  const mainQuery=hero?.querySelector('input')||q
+  if(hero)hero.hidden=false
+  hero?.addEventListener('submit',e=>{
+    e.preventDefault()
+    form.reset()
+    q.value=mainQuery.value.trim()
+    filter()
+    mainQuery.blur()
+    eventFor('filter_use',hero)
+    const target=document.getElementById('explore')
+    target.tabIndex=-1
+    target.focus({preventScroll:true})
+    target.scrollIntoView()
+  })
   form.hidden=false
-  form.addEventListener('input',filter)
+  form.addEventListener('input',()=>{mainQuery.value=q.value;filter()})
   form.addEventListener('change',()=>eventFor('filter_use',form))
-  form.addEventListener('reset',()=>requestAnimationFrame(filter))
+  form.addEventListener('reset',()=>requestAnimationFrame(()=>{mainQuery.value=q.value;filter()}))
   form.addEventListener('submit',e=>{e.preventDefault();filter();q.blur()})
   function followHash(){
     if(['#review/jess-mahasarakham','#review/jes-msk'].includes(location.hash)){
@@ -126,3 +141,16 @@ function search(form) {
 const form=document.getElementById('search')
 if(form)search(form)
 
+
+const mobileMenu=document.querySelector('.mobile')
+if(mobileMenu){
+  document.addEventListener('click',e=>{
+    if(!mobileMenu.contains(e.target)||e.target.closest('a'))mobileMenu.open=false
+  })
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&mobileMenu.open){
+      mobileMenu.open=false
+      mobileMenu.querySelector('summary').focus()
+    }
+  })
+}

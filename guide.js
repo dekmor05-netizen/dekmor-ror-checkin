@@ -60,7 +60,7 @@ function localEntries(){
     img.style.maxWidth='100%'
   }
   for(const s of Array.isArray(data.shops)?data.shops:[]){
-    if(!s?.name || s.id==='jes-msk'||s.slug==='jess-mahasarakham')continue
+    if(!s?.name || ['jes-msk','indy-pub'].includes(s.id)||['jess-mahasarakham','indy-pub-jongjaroen'].includes(s.slug))continue
     const entry=add(document.getElementById('matches'),'article','')
     entry.className='venue'
     entry.id='review/'+(s.slug||s.id)
@@ -102,8 +102,8 @@ function search(form) {
     document.getElementById('count').textContent=`พบ ${count} แห่ง`
     document.getElementById('empty').hidden=count!==0
   }
-  if(results.length>2){
-    for(const style of ['นั่งชิล','บาร์ลับ']) form.elements.kind.add(new Option(style,style))
+  if(results.some(item=>!item.dataset.venue)){
+    form.elements.kind.add(new Option('บาร์ลับ','บาร์ลับ'))
     for(const tier of ['฿','฿฿','฿฿฿']) form.elements.cost.add(new Option('ในเครื่อง '+tier,tier))
   }
   const hero=document.getElementById('hero-search')
@@ -129,6 +129,8 @@ function search(form) {
   function followHash(){
     if(['#review/jess-mahasarakham','#review/jes-msk'].includes(location.hash)){
       location.replace('jess-mahasarakham.html')
+    } else if(['#review/indy-pub','#review/indy-pub-jongjaroen'].includes(location.hash)){
+      location.replace('indy-pub-jongjaroen.html')
     } else if(location.hash.startsWith('#review/')){
       const el=document.getElementById(location.hash.slice(1))
       if(el){el.querySelector('details').open=true;el.scrollIntoView()}

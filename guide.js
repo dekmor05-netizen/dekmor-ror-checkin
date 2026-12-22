@@ -60,7 +60,7 @@ function localEntries(){
     img.style.maxWidth='100%'
   }
   for(const s of Array.isArray(data.shops)?data.shops:[]){
-    if(!s?.name || ['jes-msk','indy-pub'].includes(s.id)||['jess-mahasarakham','indy-pub-jongjaroen'].includes(s.slug))continue
+    if(!s?.name || ['jes-msk','indy-pub','mood'].includes(s.id)||['jess-mahasarakham','indy-pub-jongjaroen','mood-bar-live-house'].includes(s.slug))continue
     const entry=add(document.getElementById('matches'),'article','')
     entry.className='venue'
     entry.id='review/'+(s.slug||s.id)
@@ -131,6 +131,8 @@ function search(form) {
       location.replace('jess-mahasarakham.html')
     } else if(['#review/indy-pub','#review/indy-pub-jongjaroen'].includes(location.hash)){
       location.replace('indy-pub-jongjaroen.html')
+    } else if(['#review/mood','#review/mood-bar-live-house'].includes(location.hash)){
+      location.replace('mood-bar-live-house.html')
     } else if(location.hash.startsWith('#review/')){
       const el=document.getElementById(location.hash.slice(1))
       if(el){el.querySelector('details').open=true;el.scrollIntoView()}

@@ -1,4 +1,17 @@
 *{box-sizing:border-box}
+.new-detail .feature{gap:clamp(18px,4vw,52px)}
+.new-detail .feature img{height:auto;max-height:540px;object-fit:contain;background:#17171a}
+.new-detail .cards{gap:clamp(20px,4vw,58px);border-block:1px solid var(--line)}
+.new-detail figure a{display:block;cursor:zoom-in}
+.new-detail figcaption{color:var(--dim);font-size:15px;line-height:1.6;margin-top:9px}
+.new-detail .shop-logo{float:right;object-fit:contain;border-radius:12px;margin:0 0 8px 10px}
+.venue-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:20px}
+.venue-photos figure{max-width:720px}
+.venue-photos img{border-radius:16px;display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#1d1d22}
+.venue-photos.menu img{object-fit:contain}
+.venue-photos.menu figure{max-width:540px}
+.new-detail .feature figure a{background:#17171a;border-radius:18px}
+@media(max-width:750px){.new-detail .feature figure{grid-row:1}.new-detail .feature img{max-height:400px}.new-detail .cards{gap:0}}
 :root{color-scheme:dark;--gold:#e09f3e;--ink:#121212;--line:#2a2a34;--paper:#f3f4f6;--dim:#abb2be}
 body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.65 "IBM Plex Sans Thai",Tahoma,sans-serif;overflow-wrap:anywhere}
 [hidden]{display:none!important}

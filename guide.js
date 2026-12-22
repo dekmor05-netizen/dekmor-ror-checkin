@@ -94,7 +94,7 @@ function search(form) {
     const terms=q.value.trim().split(/\s+/).map(normalize)
     for(const item of results){
       const d=item.dataset
-      const matchesZone=!zone.value||d.zone===zone.value||(zone.value==='มมส ใหม่'&&d.zone==='ท่าขอนยาง')
+      const matchesZone=!zone.value||d.zone===zone.value||(zone.value==='มมส ใหม่'&&['ท่าขอนยาง','ขามเรียง'].includes(d.zone))
       item.hidden=!(matchesZone && (!kind.value||d.style.includes(kind.value)) &&
         (!cost.value||d.cost===cost.value) && terms.every(t=>normalize(d.search).includes(t)))
       if(!item.hidden)count++

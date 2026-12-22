@@ -77,6 +77,13 @@ details{border-top:1px solid var(--line)}
 .feature{gap:6%;align-items:center;margin-top:18px}
 .feature img,.gallery img{width:100%;display:block;object-fit:cover;border-radius:18px}
 .feature img{height:clamp(330px,40vw,505px)}
+[data-page="hub-happiness-under-beats"] .feature img{height:auto;max-height:none}
+.hub-photo{width:100%;height:auto;display:block;border-radius:16px}
+.hub-grid{align-items:center;gap:clamp(20px,5vw,68px)}
+.hub-grid .hub-photo{max-width:420px;margin:auto}
+.hub-grid h2{margin:20px 0 10px}
+.hub-prices{margin:16px auto;max-width:920px}
+.hub-grid blockquote{margin:20px 0;padding:14px 20px;border-left:3px solid var(--gold);background:#1e1e24}
 .gallery{margin:18px 0}
 .gallery img{aspect-ratio:1.5;height:auto}
 .contact a,.hub nav a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding-block:8px;border-bottom:1px solid var(--line)}
